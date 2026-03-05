@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kund Kund Nagar Sonagir — Awas Reservation</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --saffron: #D4580A;
+  --saffron2: #E87010;
+  --gold: #C49A28;
+  --gold-light: #F0C84A;
+  --maroon: #7B1F1F;
+  --cream: #FBF7F0;
+  --cream2: #F4EDE0;
+  --cream3: #EDE0CC;
+  --brown: #4A2C10;
+  --brown2: #7A4A20;
+  --text: #2C1A08;
+  --muted: #7A5C3A;
+  --white: #FFFFFF;
+  --border: rgba(196,154,40,0.22);
+  --border2: rgba(196,154,40,0.4);
+  --red: #C0392B;
+  --shadow: 0 4px 24px rgba(74,44,16,0.1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(212,88,10,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse at 90% 100%, rgba(196,154,40,0.07) 0%, transparent 55%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(135deg, var(--maroon) 0%, #5C1010 40%, #A03010 100%);
+  padding: 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: fadeDown 0.7s ease both;
+}
+.header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C49A28' fill-opacity='0.08'%3E%3Cpath d='M20 0l3 7h7l-6 5 2 7-6-4-6 4 2-7-6-5h7z'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.header-top {
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+  padding: 6px 20px;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--maroon);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.header-body {
+  padding: 28px 20px 24px;
+  position: relative;
+  z-index: 1;
+}
+.trust-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+.trust-name-hi {
+  font-size: 1rem;
+  color: rgba(240,200,74,0.8);
+  margin-top: 4px;
+  letter-spacing: 0.08em;
+}
+.trust-meta {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.65);
+  margin-top: 10px;
+  line-height: 1.7;
+}
+.form-title-bar {
+  background: rgba(0,0,0,0.25);
+  border-top: 1px solid rgba(196,154,40,0.3);
+  padding: 14px 20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  color: var(--gold-light);
+  letter-spacing: 0.03em;
+}
+
+/* ── PROGRESS ── */
+.progress-wrap {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(74,44,16,0.08);
+}
+.sp-item { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.sp-circle {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 2px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.78rem; font-weight: 500; color: var(--muted);
+  background: var(--cream); transition: all 0.35s;
+}
+.sp-circle.active { background: var(--saffron); border-color: var(--saffron); color: white; box-shadow: 0 0 0 4px rgba(212,88,10,0.15); }
+.sp-circle.done { background: var(--gold); border-color: var(--gold); color: white; }
+.sp-label { font-size: 0.64rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; white-space: nowrap; }
+.sp-label.active { color: var(--saffron); font-weight: 600; }
+.sp-line { width: 50px; height: 2px; background: var(--border2); margin-bottom: 18px; transition: background 0.4s; }
+.sp-line.done { background: linear-gradient(90deg, var(--gold), var(--saffron)); }
+
+/* ── PAGE WRAP ── */
+.page-wrap { max-width: 740px; margin: 0 auto; padding: 32px 16px 80px; position: relative; z-index: 1; }
+
+/* ── SECTION CARD ── */
+.section-card {
+  background: var(--white);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 36px 40px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp 0.5s ease both;
+}
+.section-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--saffron), var(--gold-light), var(--saffron));
+}
+.section-card.hidden { display: none; }
+.sec-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 700;
+  color: var(--maroon); margin-bottom: 4px;
+}
+.sec-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 28px; font-weight: 300; }
+
+/* ── NOTICE BOX ── */
+.notice {
+  background: linear-gradient(135deg, #FFF8EC, #FFF3D8);
+  border: 1px solid rgba(196,154,40,0.35);
+  border-left: 4px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 18px;
+  font-size: 0.8rem;
+  color: var(--brown2);
+  margin-bottom: 24px;
+  line-height: 1.7;
+}
+.notice strong { color: var(--maroon); }
+
+/* ── FIELDS ── */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+.form-row.one { grid-template-columns: 1fr; }
+.form-row.three { grid-template-columns: 1fr 1fr 1fr; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+label { font-size: 0.72rem; font-weight: 500; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+label .req { color: var(--red); margin-left: 2px; }
+label .hi { font-size: 0.68rem; color: #B08050; font-weight: 300; letter-spacing: 0.03em; margin-left: 4px; text-transform: none; }
+
+input[type=text], input[type=tel], input[type=email], input[type=date],
+input[type=number], input[type=file], select, textarea {
+  padding: 11px 14px;
+  border: 1.5px solid var(--cream3);
+  border-radius: 9px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.9rem; color: var(--text);
+  background: var(--cream);
+  transition: all 0.22s; outline: none; width: 100%;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--gold); background: var(--white);
+  box-shadow: 0 0 0 3px rgba(196,154,40,0.13);
+}
+input::placeholder, textarea::placeholder { color: #C0A878; }
+select {
+  appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%237A5C3A' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 13px center; padding-right: 34px;
+}
+textarea { resize: vertical; }
+
+/* ── RADIO / CHECKBOX ── */
+.radio-group, .check-group { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.radio-group.inline { flex-direction: row; flex-wrap: wrap; gap: 10px; }
+.radio-opt, .check-opt {
+  display: flex; align-items: center; gap: 9px;
+  padding: 9px 14px;
+  border: 1.5px solid var(--cream3);
+  border-radius: 8px;
+  cursor: pointer; transition: all 0.2s;
+  font-size: 0.88rem; color: var(--brown2);
+  background: var(--cream);
+}
+.radio-opt:hover, .check-opt:hover { border-color: var(--gold); background: #FFF9EE; }
+.radio-opt input, .check-opt input { accent-color: var(--saffron); width: 16px; height: 16px; cursor: pointer; }
+.radio-opt.selected, .check-opt.selected { border-color: var(--saffron); background: #FFF3E8; }
+
+/* ── ROOM TABLE ── */
+.room-table-wrap { overflow-x: auto; margin-top: 8px; }
+.room-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 0.83rem;
+}
+.room-table th {
+  background: var(--cream2); padding: 10px 14px;
+  text-align: center; font-weight: 500;
+  color: var(--muted); font-size: 0.72rem;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  border: 1px solid var(--cream3);
+}
+.room-table th:first-child { text-align: left; }
+.room-table td {
+  padding: 10px 14px; border: 1px solid var(--cream3);
+  text-align: center; color: var(--brown2);
+  vertical-align: middle;
+}
+.room-table td:first-child { text-align: left; font-weight: 500; color: var(--brown); }
+.room-table tr:hover td { background: #FFF9EE; }
+.room-table input[type=radio] { accent-color: var(--saffron); width: 17px; height: 17px; cursor: pointer; }
+.room-rate { font-size: 0.7rem; color: var(--muted); font-weight: 300; display: block; }
+
+/* ── PAYMENT BOX ── */
+.payment-box {
+  background: linear-gradient(135deg, #FFF8EC, #FFF0D8);
+  border: 1.5px solid rgba(196,154,40,0.4);
+  border-radius: 14px;
+  padding: 24px;
+  text-align: center;
+  margin: 20px 0;
+}
+.payment-box .bhojnalay { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 700; color: var(--maroon); }
+.payment-box .tid { font-size: 0.9rem; color: var(--brown2); margin: 4px 0 14px; }
+.qr-placeholder {
+  width: 130px; height: 130px;
+  background: var(--white);
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  margin: 0 auto 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem; color: var(--muted); flex-direction: column; gap: 6px;
+}
+.qr-placeholder svg { opacity: 0.3; }
+.scan-pay { font-size: 0.78rem; color: var(--muted); margin-bottom: 16px; }
+.bank-details {
+  background: var(--white); border-radius: 10px;
+  padding: 14px 18px; text-align: left;
+  border: 1px solid var(--border);
+  font-size: 0.8rem; line-height: 2; color: var(--brown2);
+}
+.bank-details strong { color: var(--brown); }
+
+/* ── MEMBER BLOCK ── */
+.member-block {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 14px;
+  position: relative;
+  transition: all 0.2s;
+}
+.member-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 16px;
+}
+.member-badge {
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  color: white; font-size: 0.7rem; font-weight: 600;
+  padding: 3px 12px; border-radius: 20px; letter-spacing: 0.06em;
+}
+.remove-btn {
+  background: none; border: 1px solid #DDD; border-radius: 6px;
+  padding: 3px 10px; font-size: 0.7rem; color: var(--muted);
+  cursor: pointer; transition: all 0.2s; font-family: 'Jost', sans-serif;
+}
+.remove-btn:hover { border-color: var(--red); color: var(--red); }
+.add-btn {
+  width: 100%; padding: 12px;
+  border: 2px dashed var(--gold); border-radius: 10px;
+  background: transparent; color: var(--brown2);
+  font-family: 'Jost', sans-serif; font-size: 0.86rem;
+  cursor: pointer; transition: all 0.22s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.add-btn:hover { background: #FFF9EE; border-color: var(--saffron); color: var(--saffron); }
+
+/* ── NAVIGATION ── */
+.nav-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 24px; margin-top: 24px;
+  border-top: 1px solid var(--cream3);
+}
+.btn-back {
+  background: none; border: 1.5px solid var(--cream3); border-radius: 9px;
+  padding: 11px 26px; font-family: 'Jost', sans-serif;
+  font-size: 0.86rem; color: var(--muted); cursor: pointer; transition: all 0.2s;
+}
+.btn-back:hover { border-color: var(--brown2); color: var(--brown); }
+.btn-next {
+  background: linear-gradient(135deg, var(--saffron), #B84008);
+  border: none; border-radius: 9px;
+  padding: 12px 34px; font-family: 'Jost', sans-serif;
+  font-size: 0.9rem; font-weight: 500; color: white;
+  cursor: pointer; transition: all 0.25s;
+  box-shadow: 0 4px 14px rgba(212,88,10,0.28); letter-spacing: 0.04em;
+}
+.btn-next:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(212,88,10,0.38); }
+.btn-submit {
+  background: linear-gradient(135deg, var(--maroon), var(--saffron));
+  border: none; border-radius: 9px;
+  padding: 13px 38px; font-family: 'Jost', sans-serif;
+  font-size: 0.92rem; font-weight: 500; color: white;
+  cursor: pointer; transition: all 0.25s;
+  box-shadow: 0 4px 18px rgba(123,31,31,0.3); letter-spacing: 0.05em;
+}
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 26px rgba(123,31,31,0.4); }
+
+/* ── REVIEW ── */
+.review-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.rv-item { padding: 10px 14px; border-bottom: 1px solid var(--cream3); }
+.rv-item:nth-child(odd) { border-right: 1px solid var(--cream3); }
+.rv-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 3px; }
+.rv-val { font-size: 0.9rem; color: var(--brown); font-weight: 500; }
+.rv-full { grid-column: 1 / -1; }
+.review-sec { background: var(--cream); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 16px; overflow: hidden; }
+.review-sec-title { background: var(--cream2); padding: 10px 16px; font-size: 0.75rem; font-weight: 600; color: var(--maroon); text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 1px solid var(--border); }
+
+/* ── SUCCESS ── */
+.success-wrap { text-align: center; padding: 30px 0; }
+.success-icon { font-size: 4rem; margin-bottom: 14px; animation: bounceIn 0.6s ease both; }
+.success-wrap h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--maroon); margin-bottom: 8px; }
+.success-wrap p { font-size: 0.88rem; color: var(--muted); line-height: 1.8; max-width: 400px; margin: 0 auto 20px; }
+.booking-ref {
+  display: inline-block;
+  background: linear-gradient(135deg, #FFF5D8, #FFEAB0);
+  border: 1.5px solid var(--gold); border-radius: 12px;
+  padding: 14px 36px; margin-bottom: 24px;
+}
+.booking-ref .ref-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 4px; }
+.booking-ref .ref-num { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--maroon); letter-spacing: 0.1em; }
+
+/* ── HELPER ── */
+.hint { font-size: 0.7rem; color: var(--muted); margin-top: 4px; font-weight: 300; }
+.divider { height: 1px; background: var(--cream3); margin: 24px 0; }
+.error { font-size: 0.7rem; color: var(--red); margin-top: 4px; display: none; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes bounceIn { 0% { transform: scale(0); opacity: 0; } 60% { transform: scale(1.15); } 100% { transform: scale(1); opacity: 1; } }
+
+@media (max-width: 580px) {
+  .section-card { padding: 24px 18px; }
+  .form-row, .form-row.three { grid-template-columns: 1fr; }
+  .review-grid { grid-template-columns: 1fr; }
+  .rv-item:nth-child(odd) { border-right: none; }
+  .sp-line { width: 28px; }
+  .sp-label { font-size: 0.56rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">🕉 ॐ नमः सिद्धेभ्यः 🕉</div>
+  <div class="header-body">
+    <div class="trust-name">Shri Parmagam Shravak Trust, Sonagir</div>
+    <div class="trust-name-hi">श्री परमागम श्रावक ट्रस्ट, सोनागिर</div>
+    <div class="trust-meta">
+      श्री कुन्दकुन्द नगर, पिछोरखेड़ सोनागिर — 473885, जिला: दतिया (म.प्र.)<br/>
+      मोबाइल: 8887417076, 7987164958
+    </div>
+  </div>
+  <div class="form-title-bar">
+    Kund Kund Nagar, Sonagir — Awas Reservation Form &nbsp;|&nbsp; कुंद कुंद नगर, सोनागिर आवास आरक्षण फॉर्म
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap" id="progressWrap">
+  <div class="sp-item">
+    <div class="sp-circle active" id="sc1">1</div>
+    <div class="sp-label active" id="sl1">Personal</div>
+  </div>
+  <div class="sp-line" id="ln1"></div>
+  <div class="sp-item">
+    <div class="sp-circle" id="sc2">2</div>
+    <div class="sp-label" id="sl2">Stay & Room</div>
+  </div>
+  <div class="sp-line" id="ln2"></div>
+  <div class="sp-item">
+    <div class="sp-circle" id="sc3">3</div>
+    <div class="sp-label" id="sl3">Payment</div>
+  </div>
+  <div class="sp-line" id="ln3"></div>
+  <div class="sp-item">
+    <div class="sp-circle" id="sc4">4</div>
+    <div class="sp-label" id="sl4">Members</div>
+  </div>
+  <div class="sp-line" id="ln4"></div>
+  <div class="sp-item">
+    <div class="sp-circle" id="sc5">5</div>
+    <div class="sp-label" id="sl5">Review</div>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+<!-- ══════════ STEP 1: PERSONAL INFO ══════════ -->
+<div class="section-card" id="step1">
+  <div class="sec-title">Personal Information <span style="font-size:1rem; color:var(--muted);">/ व्यक्तिगत विवरण</span></div>
+  <p class="sec-sub">Primary visitor details · मुख्य आगंतुक की जानकारी</p>
+
+  <div class="form-row one">
+    <div class="field">
+      <label>Full Name <span class="req">*</span><span class="hi">/ पूरा नाम</span></label>
+      <input type="text" id="fullName" placeholder="Enter your full name" />
+    </div>
+  </div>
+
+  <div class="form-row one">
+    <div class="field">
+      <label>Address <span class="req">*</span><span class="hi">/ पता</span></label>
+      <textarea id="address" rows="2" placeholder="House no., Street, Area..."></textarea>
+    </div>
+  </div>
+
+  <div class="form-row three">
+    <div class="field">
+      <label>City / Town / Village <span class="req">*</span><span class="hi">/ शहर/नगर/गाँव</span></label>
+      <input type="text" id="city" placeholder="e.g. Bhopal" />
+    </div>
+    <div class="field">
+      <label>State <span class="req">*</span><span class="hi">/ राज्य</span></label>
+      <select id="state">
+        <option value="">Select State</option>
+        <option>Madhya Pradesh</option><option>Uttar Pradesh</option><option>Rajasthan</option>
+        <option>Maharashtra</option><option>Gujarat</option><option>Delhi</option>
+        <option>Karnataka</option><option>Tamil Nadu</option><option>Andhra Pradesh</option>
+        <option>Telangana</option><option>Bihar</option><option>Jharkhand</option>
+        <option>Chhattisgarh</option><option>Odisha</option><option>West Bengal</option>
+        <option>Haryana</option><option>Punjab</option><option>Himachal Pradesh</option>
+        <option>Uttarakhand</option><option>Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Mobile Number <span class="req">*</span><span class="hi">/ मोबाइल नंबर</span></label>
+      <input type="tel" id="mobile" placeholder="10-digit number" maxlength="10" />
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="field">
+      <label>Email Address <span class="hi">/ ईमेल</span></label>
+      <input type="email" id="email" placeholder="email@example.com" />
+    </div>
+    <div class="field">
+      <label>Occupation <span class="req">*</span><span class="hi">/ पेशा</span></label>
+      <div class="radio-group">
+        <label class="radio-opt" onclick="selectRadio(this,'occ','Business')">
+          <input type="radio" name="occ" value="Business"/> Business / व्यापार
+        </label>
+        <label class="radio-opt" onclick="selectRadio(this,'occ','Government Service')">
+          <input type="radio" name="occ" value="Government Service"/> Government Service / सरकारी सेवा
+        </label>
+        <label class="radio-opt" onclick="selectRadio(this,'occ','Private Service')">
+          <input type="radio" name="occ" value="Private Service"/> Private Service / निजी सेवा
+        </label>
+        <label class="radio-opt" onclick="selectRadio(this,'occ','Other')">
+          <input type="radio" name="occ" value="Other"/> Other / अन्य
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-row" id="govtFields" style="display:none;">
+    <div class="field">
+      <label>Department <span class="hi">/ विभाग</span></label>
+      <input type="text" placeholder="Department name" />
+    </div>
+    <div class="field">
+      <label>Designation <span class="hi">/ पद का नाम</span></label>
+      <input type="text" placeholder="Your designation" />
+    </div>
+  </div>
+
+  <div class="form-row three">
+    <div class="field">
+      <label>Visitor Gender <span class="req">*</span><span class="hi">/ लिंग</span></label>
+      <div class="radio-group">
+        <label class="radio-opt" onclick="selectRadio(this,'gender','Male')"><input type="radio" name="gender" value="Male"/> Male / पुरुष</label>
+        <label class="radio-opt" onclick="selectRadio(this,'gender','Female')"><input type="radio" name="gender" value="Female"/> Female / महिला</label>
+        <label class="radio-opt" onclick="selectRadio(this,'gender','Other')"><input type="radio" name="gender" value="Other"/> Other / अन्य</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>Visitor Age <span class="req">*</span><span class="hi">/ आयु</span></label>
+      <input type="number" id="age" placeholder="Age in years" min="1" max="120" />
+    </div>
+    <div class="field">
+      <label>Aadhaar or PAN Number <span class="req">*</span><span class="hi">/ आधार या पैन नंबर</span></label>
+      <input type="text" id="idNum" placeholder="XXXX XXXX XXXX or AAAAA9999A" />
+      <div class="hint">Kept confidential · गोपनीय रखा जाएगा</div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <div></div>
+    <button class="btn-next" onclick="goTo(2)">Next → Stay Details</button>
+  </div>
+</div>
+
+<!-- ══════════ STEP 2: STAY & ROOM ══════════ -->
+<div class="section-card hidden" id="step2">
+  <div class="sec-title">Stay Details & Room Selection</div>
+  <p class="sec-sub">Arrival · Departure · Room Type · Transport · आगमन · प्रस्थान · कमरा प्रकार</p>
+
+  <div class="form-row">
+    <div class="field">
+      <label>Check-In Date <span class="req">*</span><span class="hi">/ अने की तिथि</span></label>
+      <input type="date" id="checkin" onchange="updateNights()" />
+    </div>
+    <div class="field">
+      <label>Check-Out Date <span class="req">*</span><span class="hi">/ वापसी की तिथि</span></label>
+      <input type="date" id="checkout" onchange="updateNights()" />
+    </div>
+  </div>
+
+  <div id="nightSummary" style="display:none; background:linear-gradient(135deg,#FFF8EC,#FFF3D8); border:1px solid var(--border2); border-radius:10px; padding:12px 18px; margin-bottom:18px; font-size:0.88rem; color:var(--brown2);">
+    📅 Stay duration: <strong id="nightCount" style="color:var(--maroon);">—</strong>
+  </div>
+
+  <div class="form-row one">
+    <div class="field">
+      <label>Number of Adults & Children with Ages <span class="req">*</span><span class="hi">/ वयस्क और बच्चों की संख्या और आयु</span></label>
+      <input type="text" id="guestCount" placeholder="e.g. 2 Adults (35, 30 yrs), 1 Child (8 yrs)" />
+      <div class="notice" style="margin-top:10px; margin-bottom:0;">
+        <strong>Note:</strong> Maximum 2 adults and 2 children allowed in a room. Extra bed will be provided on request. AC and Cooler will not function during Power Cut.
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="field" style="margin-bottom:18px;">
+    <label>Number of Guests Accompanying <span class="req">*</span><span class="hi">/ साथ आने वाले अतिथियों की संख्या</span></label>
+    <div class="notice">Select only the actual number of guests accompanying you. If no one is accompanying you, select <strong>"I am alone, No guest with me"</strong>.</div>
+    <div class="radio-group" id="numGuestRadio">
+      <label class="radio-opt" onclick="selectRadio(this,'numg','alone')"><input type="radio" name="numg" value="alone"/> I am alone, No guest with me</label>
+      <label class="radio-opt" onclick="selectRadio(this,'numg','1')"><input type="radio" name="numg" value="1"/> 1</label>
+      <label class="radio-opt" onclick="selectRadio(this,'numg','2')"><input type="radio" name="numg" value="2"/> 2</label>
+      <label class="radio-opt" onclick="selectRadio(this,'numg','3')"><input type="radio" name="numg" value="3"/> 3</label>
+      <label class="radio-opt" onclick="selectRadio(this,'numg','4')"><input type="radio" name="numg" value="4"/> 4</label>
+      <label class="radio-opt" onclick="selectRadio(this,'numg','5')"><input type="radio" name="numg" value="5"/> 5</label>
+      <label class="radio-opt" onclick="selectRadio(this,'numg','6')"><input type="radio" name="numg" value="6"/> 6</label>
+      <label class="radio-opt" onclick="selectRadio(this,'numg','7')"><input type="radio" name="numg" value="7"/> 7</label>
+      <label class="radio-opt" onclick="selectRadio(this,'numg','8')"><input type="radio" name="numg" value="8"/> 8</label>
+      <label class="radio-opt" onclick="selectRadio(this,'numg','9')"><input type="radio" name="numg" value="9"/> 9</label>
+      <label class="radio-opt" onclick="selectRadio(this,'numg','10')"><input type="radio" name="numg" value="10"/> 10 or more</label>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <label style="display:block; margin-bottom:10px;">Room Category & Number Required <span class="req">*</span><span class="hi">/ कमरे की श्रेणी और आवश्यक संख्या</span></label>
+  <div class="notice">Following rates are on per day basis. Please choose category wise number of rooms required.</div>
+  <div class="room-table-wrap">
+    <table class="room-table">
+      <thead>
+        <tr>
+          <th style="min-width:160px;">Room Category</th>
+          <th>One</th>
+          <th>Two</th>
+          <th>Three</th>
+          <th>Four</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>AC Room<span class="room-rate">Rs. 1200/day</span></td>
+          <td><input type="radio" name="room_ac" value="1"/></td>
+          <td><input type="radio" name="room_ac" value="2"/></td>
+          <td><input type="radio" name="room_ac" value="3"/></td>
+          <td><input type="radio" name="room_ac" value="4"/></td>
+        </tr>
+        <tr>
+          <td>Non-AC Room<span class="room-rate">Standard rate</span></td>
+          <td><input type="radio" name="room_nonac" value="1"/></td>
+          <td><input type="radio" name="room_nonac" value="2"/></td>
+          <td><input type="radio" name="room_nonac" value="3"/></td>
+          <td><input type="radio" name="room_nonac" value="4"/></td>
+        </tr>
+        <tr>
+          <td>Guest House Room<span class="room-rate">Premium</span></td>
+          <td><input type="radio" name="room_gh" value="1"/></td>
+          <td><input type="radio" name="room_gh" value="2"/></td>
+          <td><input type="radio" name="room_gh" value="3"/></td>
+          <td><input type="radio" name="room_gh" value="4"/></td>
+        </tr>
+        <tr>
+          <td>Extra Bed<span class="room-rate">On request</span></td>
+          <td><input type="radio" name="room_eb" value="1"/></td>
+          <td><input type="radio" name="room_eb" value="2"/></td>
+          <td><input type="radio" name="room_eb" value="3"/></td>
+          <td><input type="radio" name="room_eb" value="4"/></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="form-row">
+    <div class="field">
+      <label>Mode of Transport <span class="req">*</span><span class="hi">/ परिवहन के साधन</span></label>
+      <div class="radio-group">
+        <label class="radio-opt" onclick="selectRadio(this,'transport','Air')"><input type="radio" name="transport" value="Air"/> ✈️ Air / हवाई</label>
+        <label class="radio-opt" onclick="selectRadio(this,'transport','Train')"><input type="radio" name="transport" value="Train"/> 🚂 Train / रेलगाड़ी</label>
+        <label class="radio-opt" onclick="selectRadio(this,'transport','Car')"><input type="radio" name="transport" value="Car"/> 🚗 Car / कार</label>
+        <label class="radio-opt" onclick="selectRadio(this,'transport','Bus')"><input type="radio" name="transport" value="Bus"/> 🚌 Bus / बस</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>Additional Requirements <span class="hi">/ अतिरिक्त आवश्यकता</span></label>
+      <div class="radio-group" style="margin-bottom:14px;">
+        <label style="font-size:0.72rem; font-weight:500; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em;">Need Transport? / परिवहन चाहिए? <span class="req">*</span></label>
+        <label class="radio-opt" onclick="selectRadio(this,'transport_need','Yes')"><input type="radio" name="transport_need" value="Yes"/> Yes / हाँ</label>
+        <label class="radio-opt" onclick="selectRadio(this,'transport_need','No')"><input type="radio" name="transport_need" value="No"/> No / नहीं</label>
+      </div>
+      <div class="radio-group">
+        <label style="font-size:0.72rem; font-weight:500; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em;">Need Pooja Arrangement? / पूजा व्यवस्था चाहिए? <span class="req">*</span></label>
+        <label class="radio-opt" onclick="selectRadio(this,'pooja','Yes')"><input type="radio" name="pooja" value="Yes"/> Yes / हाँ</label>
+        <label class="radio-opt" onclick="selectRadio(this,'pooja','No')"><input type="radio" name="pooja" value="No"/> No / नहीं</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-row one">
+    <div class="field">
+      <label>Any Additional Requirements <span class="hi">/ कृपया किसी अतिरिक्त आवश्यकता का उल्लेख करें</span></label>
+      <textarea rows="3" placeholder="Please mention any specific needs, dietary restrictions, accessibility requirements, etc..."></textarea>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn-back" onclick="goTo(1)">← Back</button>
+    <button class="btn-next" onclick="goTo(3)">Next → Payment</button>
+  </div>
+</div>
+
+<!-- ══════════ STEP 3: PAYMENT ══════════ -->
+<div class="section-card hidden" id="step3">
+  <div class="sec-title">Payment Details <span style="font-size:1rem; color:var(--muted);">/ भुगतान विवरण</span></div>
+  <p class="sec-sub">Pay via UPI or Bank Transfer and upload screenshot · UPI या बैंक ट्रांसफर द्वारा भुगतान करें</p>
+
+  <div class="payment-box">
+    <div class="bhojnalay">SHRI SHRAVAK BHOJNALAY</div>
+    <div class="tid">TID: 82089080</div>
+    <div class="qr-placeholder">
+      <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="20" height="20" rx="2" stroke="#C49A28" stroke-width="2"/>
+        <rect x="7" y="7" width="10" height="10" fill="#C49A28"/>
+        <rect x="38" y="2" width="20" height="20" rx="2" stroke="#C49A28" stroke-width="2"/>
+        <rect x="43" y="7" width="10" height="10" fill="#C49A28"/>
+        <rect x="2" y="38" width="20" height="20" rx="2" stroke="#C49A28" stroke-width="2"/>
+        <rect x="7" y="43" width="10" height="10" fill="#C49A28"/>
+        <rect x="32" y="32" width="6" height="6" fill="#C49A28"/>
+        <rect x="42" y="32" width="6" height="6" fill="#C49A28"/>
+        <rect x="52" y="32" width="6" height="6" fill="#C49A28"/>
+        <rect x="32" y="42" width="6" height="6" fill="#C49A28"/>
+        <rect x="52" y="42" width="6" height="6" fill="#C49A28"/>
+        <rect x="32" y="52" width="6" height="6" fill="#C49A28"/>
+        <rect x="42" y="52" width="6" height="6" fill="#C49A28"/>
+        <rect x="52" y="52" width="6" height="6" fill="#C49A28"/>
+      </svg>
+      <span>Scan QR to Pay</span>
+    </div>
+    <div class="scan-pay">📱 Scan & Pay</div>
+    <div class="bank-details">
+      <strong>Bank Details for Bank Transfer / बैंक हस्तांतरण के लिए बैंक विवरण</strong><br/>
+      Bank Name: HDFC Bank Govindganj Datia<br/>
+      Account Number: 50100845160186<br/>
+      IFSC Code: HDFC0011116
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="field">
+      <label>Deposited Amount (in Rs.) <span class="req">*</span><span class="hi">/ जमा किए गए राशि (रुपये में)</span></label>
+      <input type="number" id="depositAmt" placeholder="e.g. 2400" min="0" />
+    </div>
+    <div class="field">
+      <label>Upload Payment Screenshot <span class="req">*</span><span class="hi">/ जमा किए गए राशि की स्क्रीन शूट अपलोड करें</span></label>
+      <input type="file" accept="image/*" id="payScreenshot" />
+      <div class="hint">Upload screenshot of your payment confirmation</div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn-back" onclick="goTo(2)">← Back</button>
+    <button class="btn-next" onclick="goTo(4)">Next → Member Details</button>
+  </div>
+</div>
+
+<!-- ══════════ STEP 4: ACCOMPANYING MEMBERS ══════════ -->
+<div class="section-card hidden" id="step4">
+  <div class="sec-title">Accompanying Members <span style="font-size:1rem; color:var(--muted);">/ साथ आने वाले सदस्य</span></div>
+  <p class="sec-sub">Add details for all guests travelling with you · साथ यात्रा करने वाले सभी अतिथियों का विवरण</p>
+
+  <div class="notice">
+    <strong>Important:</strong> Visitors are requested to fill in the details of accompanying members carefully. A maximum of <strong>10 members</strong> can be included in one form submission. If the total number exceeds 10, kindly submit another form using a different email ID.<br/>
+    <strong>Do not repeat your own details here</strong>, as you have already provided them in the previous section.
+  </div>
+
+  <div id="membersWrap"></div>
+
+  <button class="add-btn" onclick="addMember()" id="addMemberBtn">
+    <span style="font-size:1.3rem; line-height:1;">+</span> Add Accompanying Member / सदस्य जोड़ें
+  </button>
+  <div class="hint" style="text-align:center; margin-top:8px;" id="memberCountHint">0 of 10 members added</div>
+
+  <div class="nav-row">
+    <button class="btn-back" onclick="goTo(3)">← Back</button>
+    <button class="btn-next" onclick="goTo(5)">Next → Review</button>
+  </div>
+</div>
+
+<!-- ══════════ STEP 5: REVIEW ══════════ -->
+<div class="section-card hidden" id="step5">
+  <div class="sec-title">Review & Submit <span style="font-size:1rem; color:var(--muted);">/ समीक्षा और जमा करें</span></div>
+  <p class="sec-sub">Please verify all details before final submission · जमा करने से पहले सभी विवरण सत्यापित करें</p>
+
+  <div class="review-sec">
+    <div class="review-sec-title">Personal Information</div>
+    <div class="review-grid" id="rv1"></div>
+  </div>
+  <div class="review-sec">
+    <div class="review-sec-title">Stay & Room Details</div>
+    <div class="review-grid" id="rv2"></div>
+  </div>
+  <div class="review-sec">
+    <div class="review-sec-title">Payment</div>
+    <div class="review-grid" id="rv3"></div>
+  </div>
+  <div class="review-sec" id="rv4wrap">
+    <div class="review-sec-title">Accompanying Members</div>
+    <div id="rv4"></div>
+  </div>
+
+  <div style="background:#FFF9EE; border-radius:10px; padding:16px 20px; border:1px solid var(--border); margin-top:20px;">
+    <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer; font-size:0.83rem; color:var(--brown2); text-transform:none; letter-spacing:0;">
+      <input type="checkbox" id="agreeChk" style="margin-top:2px; width:auto; accent-color:var(--saffron);" />
+      मैं पुष्टि करता/करती हूँ कि उपरोक्त सभी जानकारी सत्य है। मैं आवास के सभी नियमों का पालन करने के लिए सहमत हूँ।<br/>
+      <span style="color:var(--muted); font-size:0.75rem;">I confirm all the above information is accurate. I agree to follow all Awas rules and regulations during my stay.</span>
+    </label>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn-back" onclick="goTo(4)">← Back</button>
+    <button class="btn-submit" onclick="submitForm()">🙏 Submit Reservation / आरक्षण जमा करें</button>
+  </div>
+</div>
+
+<!-- ══════════ SUCCESS ══════════ -->
+<div class="section-card hidden" id="stepSuccess">
+  <div class="success-wrap">
+    <div class="success-icon">🙏</div>
+    <h2>Jai Jinendra! Reservation Received</h2>
+    <p>जय जिनेन्द्र! आपका आवास आरक्षण सफलतापूर्वक प्राप्त हो गया है।<br/>A confirmation will be sent to your registered mobile number and email.</p>
+    <div class="booking-ref">
+      <div class="ref-label">Booking Reference / बुकिंग संदर्भ</div>
+      <div class="ref-num" id="refNum">KKN-2025-0000</div>
+    </div>
+    <p style="font-size:0.78rem; color:var(--muted);">कृपया चेक-इन के समय यह संदर्भ संख्या और अपना पहचान पत्र साथ लाएं।<br/>Please carry this reference number and your ID proof at check-in.</p>
+    <button class="btn-next" style="margin-top:22px;" onclick="resetAll()">New Reservation / नई बुकिंग</button>
+  </div>
+</div>
+
+</div><!-- /page-wrap -->
+
+<script>
+// ── STATE ──
+let cur = 1;
+let memberCount = 0;
+
+// ── NAVIGATION ──
+function goTo(n) {
+  document.getElementById('step' + cur).classList.add('hidden');
+  cur = n;
+  if (n <= 5) {
+    document.getElementById('step' + cur).classList.remove('hidden');
+  }
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress() {
+  for (let i = 1; i <= 5; i++) {
+    const sc = document.getElementById('sc' + i);
+    const sl = document.getElementById('sl' + i);
+    sc.className = 'sp-circle';
+    sl.className = 'sp-label';
+    if (i < cur) { sc.classList.add('done'); sc.textContent = '✓'; }
+    else if (i === cur) { sc.classList.add('active'); sl.classList.add('active'); sc.textContent = i; }
+    else sc.textContent = i;
+    if (i <= 4) {
+      const ln = document.getElementById('ln' + i);
+      ln.className = 'sp-line' + (i < cur ? ' done' : '');
+    }
+  }
+}
+
+// ── RADIO ──
+function selectRadio(el, name, val) {
+  document.querySelectorAll(`[name="${name}"]`).forEach(r => {
+    r.closest('.radio-opt').classList.remove('selected');
+  });
+  el.classList.add('selected');
+  // Show/hide govt fields
+  if (name === 'occ') {
+    document.getElementById('govtFields').style.display = val === 'Government Service' ? 'grid' : 'none';
+  }
+}
+
+// ── DATES ──
+function updateNights() {
+  const ci = document.getElementById('checkin').value;
+  const co = document.getElementById('checkout').value;
+  const sumEl = document.getElementById('nightSummary');
+  if (ci && co) {
+    const d = Math.round((new Date(co) - new Date(ci)) / 86400000);
+    if (d > 0) {
+      sumEl.style.display = 'block';
+      document.getElementById('nightCount').textContent = d + (d === 1 ? ' night' : ' nights');
+    } else sumEl.style.display = 'none';
+    document.getElementById('checkout').min = ci;
+  }
+}
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('checkin').min = today;
+document.getElementById('checkin').addEventListener('change', function() {
+  document.getElementById('checkout').min = this.value;
+});
+
+// ── MEMBERS ──
+function addMember() {
+  if (memberCount >= 10) return;
+  memberCount++;
+  const wrap = document.getElementById('membersWrap');
+  const div = document.createElement('div');
+  div.className = 'member-block';
+  div.id = 'mb' + memberCount;
+  const idx = memberCount;
+  div.innerHTML = `
+    <div class="member-header">
+      <span class="member-badge">Member ${idx} / सदस्य ${idx}</span>
+      <button class="remove-btn" onclick="removeMember(${idx})">✕ Remove</button>
+    </div>
+    <div class="form-row one">
+      <div class="field">
+        <label>Member ${idx} Name <span class="req">*</span><span class="hi">/ सदस्य ${idx} का नाम</span></label>
+        <input type="text" placeholder="Full name" />
+      </div>
+    </div>
+    <div class="form-row three">
+      <div class="field">
+        <label>Gender <span class="req">*</span><span class="hi">/ लिंग</span></label>
+        <select>
+          <option value="">Select</option>
+          <option>Male / पुरुष</option>
+          <option>Female / महिला</option>
+          <option>Other / अन्य</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Age <span class="req">*</span><span class="hi">/ आयु</span></label>
+        <input type="number" placeholder="Age" min="0" max="120" />
+      </div>
+      <div class="field">
+        <label>Relation</label>
+        <select>
+          <option value="">Select</option>
+          <option>Spouse / पत्नी/पति</option>
+          <option>Child / बच्चा</option>
+          <option>Parent / माता-पिता</option>
+          <option>Sibling / भाई-बहन</option>
+          <option>Relative / रिश्तेदार</option>
+          <option>Friend / मित्र</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label>Aadhaar Number <span class="hi">/ आधार नंबर</span></label>
+        <input type="text" placeholder="XXXX XXXX XXXX (adults only)" />
+      </div>
+      <div class="field">
+        <label>Mobile Number <span class="hi">/ मोबाइल नंबर</span></label>
+        <input type="tel" placeholder="10-digit number" maxlength="10" />
+      </div>
+    </div>
+  `;
+  wrap.appendChild(div);
+  updateMemberCount();
+  div.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function removeMember(idx) {
+  const el = document.getElementById('mb' + idx);
+  if (el) {
+    el.style.opacity = '0'; el.style.transform = 'scale(0.96)'; el.style.transition = '0.2s';
+    setTimeout(() => { el.remove(); memberCount = Math.max(0, memberCount - 1); updateMemberCount(); }, 200);
+  }
+}
+
+function updateMemberCount() {
+  document.getElementById('memberCountHint').textContent = memberCount + ' of 10 members added';
+  document.getElementById('addMemberBtn').style.opacity = memberCount >= 10 ? '0.4' : '1';
+}
+
+// ── REVIEW ──
+function buildReview() {
+  const fmt = (id) => document.getElementById(id)?.value || '—';
+  const rad = (name) => document.querySelector(`[name="${name}"]:checked`)?.value || '—';
+  const fmtDate = (v) => { if (!v) return '—'; const d = new Date(v); return d.toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'}); };
+
+  document.getElementById('rv1').innerHTML = `
+    <div class="rv-item"><div class="rv-label">Full Name</div><div class="rv-val">${fmt('fullName')}</div></div>
+    <div class="rv-item"><div class="rv-label">Mobile</div><div class="rv-val">${fmt('mobile')}</div></div>
+    <div class="rv-item rv-full"><div class="rv-label">Address</div><div class="rv-val">${fmt('address')}</div></div>
+    <div class="rv-item"><div class="rv-label">City</div><div class="rv-val">${fmt('city')}</div></div>
+    <div class="rv-item"><div class="rv-label">State</div><div class="rv-val">${fmt('state')}</div></div>
+    <div class="rv-item"><div class="rv-label">Age</div><div class="rv-val">${fmt('age')}</div></div>
+    <div class="rv-item"><div class="rv-label">Gender</div><div class="rv-val">${rad('gender')}</div></div>
+    <div class="rv-item"><div class="rv-label">Occupation</div><div class="rv-val">${rad('occ')}</div></div>
+    <div class="rv-item"><div class="rv-label">ID Number</div><div class="rv-val">${fmt('idNum')}</div></div>
+  `;
+  const nights = (() => {
+    const ci = document.getElementById('checkin').value;
+    const co = document.getElementById('checkout').value;
+    if (ci && co) { const d = Math.round((new Date(co)-new Date(ci))/86400000); return d > 0 ? d + ' nights' : '—'; }
+    return '—';
+  })();
+  document.getElementById('rv2').innerHTML = `
+    <div class="rv-item"><div class="rv-label">Check-In</div><div class="rv-val">${fmtDate(document.getElementById('checkin').value)}</div></div>
+    <div class="rv-item"><div class="rv-label">Check-Out</div><div class="rv-val">${fmtDate(document.getElementById('checkout').value)}</div></div>
+    <div class="rv-item"><div class="rv-label">Duration</div><div class="rv-val">${nights}</div></div>
+    <div class="rv-item"><div class="rv-label">Guest Count</div><div class="rv-val">${fmt('guestCount')}</div></div>
+    <div class="rv-item"><div class="rv-label">Accompanying</div><div class="rv-val">${rad('numg')}</div></div>
+    <div class="rv-item"><div class="rv-label">Transport Mode</div><div class="rv-val">${rad('transport')}</div></div>
+    <div class="rv-item"><div class="rv-label">Need Transport</div><div class="rv-val">${rad('transport_need')}</div></div>
+    <div class="rv-item"><div class="rv-label">Need Pooja</div><div class="rv-val">${rad('pooja')}</div></div>
+  `;
+  const payFile = document.getElementById('payScreenshot');
+  const fileName = payFile.files.length > 0 ? payFile.files[0].name : 'Not uploaded';
+  document.getElementById('rv3').innerHTML = `
+    <div class="rv-item"><div class="rv-label">Amount Deposited</div><div class="rv-val">₹ ${fmt('depositAmt')}</div></div>
+    <div class="rv-item"><div class="rv-label">Screenshot</div><div class="rv-val">${fileName}</div></div>
+  `;
+  document.getElementById('rv4').innerHTML = memberCount > 0
+    ? `<div style="padding:12px 16px; font-size:0.88rem; color:var(--brown2);">${memberCount} accompanying member(s) added.</div>`
+    : `<div style="padding:12px 16px; font-size:0.88rem; color:var(--muted);">No accompanying members added (travelling alone).</div>`;
+}
+
+// ── Override goTo for review step ──
+const origGoTo = goTo;
+function goTo(n) {
+  document.getElementById('step' + cur).classList.add('hidden');
+  cur = n;
+  if (n <= 5) {
+    document.getElementById('step' + cur).classList.remove('hidden');
+    if (n === 5) buildReview();
+  }
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── SUBMIT ──
+function submitForm() {
+  if (!document.getElementById('agreeChk').checked) {
+    alert('Please agree to the terms before submitting. / जमा करने से पहले शर्तों से सहमत हों।');
+    return;
+  }
+  document.getElementById('step5').classList.add('hidden');
+  document.getElementById('progressWrap').style.display = 'none';
+  const yr = new Date().getFullYear();
+  const num = Math.floor(1000 + Math.random() * 9000);
+  document.getElementById('refNum').textContent = `KKN-${yr}-${num}`;
+  document.getElementById('stepSuccess').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetAll() {
+  location.reload();
+}
+</script>
+</body>
+</html>
